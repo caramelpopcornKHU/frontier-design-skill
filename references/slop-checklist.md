@@ -104,17 +104,43 @@ These are not "AI tells" in the slop sense; they are the defects that cost the m
 | **Multiple primary actions** | D1.2 | 56% | Two filled buttons of the same weight on one screen; a filled button next to a filled banner |
 | **Tiny tap targets** | D11.3 | 79% | Icon buttons under 44 pt with a few pixels between them; a row of four 16 px glyphs |
 
-## C. Emoji in the interface
+## C. Emoji instead of icons (Emoji-as-Icon slop)
 
-Not measured by the benchmark — this is a craft call under D7.3 (icon clarity), D6.3 (restraint) and D10.1 (brand fit).
+Not measured by the benchmark — this is a craft call under D7.3 (icon clarity), D6.3 (restraint) and D10.1 (brand fit). It is one of the most recognisable ways a generated interface announces itself, for a mechanical reason: an emoji needs no dependency, no licence decision, no optical measurement, so it is what gets reached for whenever a slot wants a glyph. A designer picks an icon set once; a generator fills the slot.
 
-Emoji as icons, status markers or button labels fail three ways: they render differently on every OS and version, they carry wildly uneven optical weight (✅ next to ⚡), and a screen reader announces a name that does not describe the action ("rocket" for a submit button).
+### C1. Emoji standing in for a UI icon
 
-Use them in user content — message text, note titles, mission names the user wrote — never in the chrome. Status is a word plus a small shape (dot, ring, spinner). Buttons are words.
+🚀 beside a primary button, 💡 in a tip box, 📌 as a pin action, ✅ / ⚠️ as status, 🎉 / 📭 in an empty state.
+
+- **Rate:** not graded by the benchmark, so there is no published figure. What can be said without inventing one: it is easy to find in agent-built chrome, and a single sighting is a defect for the reasons below, not a matter of frequency.
+- **Why it reads generated — four separate failures:**
+  1. **It renders per OS.** 🚀 is Apple colour on an iPhone, Noto on Android, Segoe UI Emoji on Windows, Twemoji on some Linux desktops. One page ships three different pictures, and none of them is in the palette you chose.
+  2. **The optical weight is wrong for UI.** Emoji are full-colour and mostly filled, so at the same nominal size they read two to three times heavier than a 1.5 px stroke glyph. ✅ next to ⚡ is already two weights before anything is designed; beside 16 px text, both look pasted on.
+  3. **Corners, stroke and density come from another system.** The emoji font has its own rounding and its own idea of how much a glyph fills its box, so alignment against text and against other icons drifts — an 18 px emoji and an 18 px SVG do not share a baseline or an optical centre.
+  4. **The accessibility name describes a picture, not an action.** A screen reader says "rocket" for a submit button and "white heavy check mark" for a completed order. In a `<button>` the emoji is also the only accessible name, so the control is named after a decoration.
+- **Fix:** one icon set from Iconify for every glyph in the chrome — `lucide`, `ph` (Phosphor), `tabler` or `material-symbols` — loaded through `@iconify/react`, the `<iconify-icon>` element, or build-time SVG. Pick the set and its stroke weight during exploration, not during the build. Full rules: `SKILL.md`, section "Icons". Replace the emoji; do not decorate it.
+
+### C2. The half-fix: an icon library plus leftover emoji
+
+A real set is installed and 🎉 is still in the empty state, 🔥 on the "popular" badge, ✨ on the AI feature. This is worse than C1 in one specific way: the inconsistency is now visible side by side, and the emoji reads as the deliberate one.
+
+- **Fix:** sweep the whole UI source, not just the component being worked on. Every hit is either user content or chrome; chrome hits get the set's glyph.
+
+### C3. Two icon sets in one product
+
+The opposite error, and the one that arrives when an agent patches an existing app: `lucide-react` for new work, `react-icons` or `@mui/icons-material` for the old. Stroke weights, corner radii and optical sizes disagree, so the new screen looks bolted on.
+
+- **Fix:** one family for the product, and where a legacy glyph must stay, match its weight and corner to the chosen set or redraw it from that set. Same test as typefaces: a second family needs a reason, not a convenience.
+
+### C4. Icons at the wrong size, or every size
+
+16 px in one row, 20 px in the next row of the same list, 24 px in a header that is 15 px tall. Icons snapping to nothing do not look deliberate at any density.
+
+- **Fix:** two optical sizes, both snapped to type steps (16–20 px inline, 20–24 px in navigation and headers), and the icon box matched to the line height it sits in.
 
 ## D. Self-review procedure
 
-Run this against a running build, not against source reading. Report **pass / minor / major** per section with the evidence.
+Run this against a running build, not against source reading. Report **pass / minor / major** per section with the evidence. Steps 9 and 10 are the exception: emoji and icon-set consistency are read from source on purpose, because a screenshot only shows the emoji of the machine that took it.
 
 1. **Count the chrome.**
    ```bash
@@ -133,6 +159,24 @@ Run this against a running build, not against source reading. Report **pass / mi
 6. **Shoot it at 360 px and at 1440 px.** Look only for clipping, overlap and text that wraps into a widow. Then set the OS or browser text size to 200% and repeat — a supported accessibility state, not an edge case.
 7. **Check the primary action.** Screenshot, then blur your eyes: how many things read as the main thing? More than one is D1.2.
 8. **Tab through it.** Everything focusable has a visible focus ring; nothing focusable is invisible; the order follows the visual order.
+9. **Sweep for emoji.** Source-level, because this is one thing you cannot see in a screenshot reliably — the screenshot shows *your* OS's emoji.
+   ```bash
+   # any pictograph in UI source (ripgrep; use grep -rnP with GNU grep, and note
+   # that macOS's BSD grep has no -P, so install ripgrep or use any PCRE tool)
+   rg -n '[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{FE0F}]' \
+      src -t ts -t js -t tsx -t jsx -t vue -t html -t kotlin -t swift -t dart
+   ```
+   Classify every hit: user content (leave it) or chrome (replace with the project's icon set). Target: **0 in chrome**, and write the count down before and after.
+10. **Count the icon sets and their weights.**
+    ```bash
+    # icon packages actually installed (should print exactly one name)
+    grep -oE '"[^"]*(iconify|lucide|heroicons|phosphor|tabler|material-symbols|react-icons|icons-material)[^"]*"' package.json | sort -u
+    # stroke widths present in the source (should be exactly one)
+    grep -rho 'stroke-width="\?[0-9.]\+' src | sort | uniq -c
+    # distinct icon sizes in use (should be two)
+    grep -rho '\(size\|width\|height\)={"\?[0-9]\+' src/components | sort -u
+    ```
+    One package, one stroke width, two sizes. More than that is the finding, and it is D6.3, not a taste question.
 
 Paste the results as a table: section, severity, evidence, smallest fix. Stop at ten findings — beyond that you are listing taste, not defects.
 
@@ -144,3 +188,6 @@ Paste the results as a table: section, severity, evidence, smallest fix. Stop at
 - **A repeated element that is a real list.** A settings row repeated eight times is correct design. The failure is a marketing block repeated three times for emphasis.
 - **Gradients, illustration, big type, generous whitespace** — all fine. The rubric is about whether elements earn their place, not about minimalism.
 - **Density on a data-heavy screen.** A dashboard that needs 30 numbers should show 30 numbers. D4.4 is about density that hurts scanning, not about sparse-for-its-own-sake.
+- **Emoji in user content.** A note title, a chat message, a mission name, a file the user named — that is their text, and it is not chrome. Do not strip it.
+- **A deliberate emoji-forward voice.** A brand whose tone is warm, or a product for older and non-technical users where a familiar pictogram is read faster than a line icon. The distinction is decision versus default: one or two chosen places at a stated size is design; a pictogram in every empty state and every heading is a generator filling slots.
+- **Brand marks that are emoji.** Some products ship a mascot drawn as emoji. One mark, consistent, is an identity; it does not license the rest of the chrome.

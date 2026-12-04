@@ -27,6 +27,7 @@ Direction B — "one surface, three lines"
                  page background under a single hairline.
   Palette        existing tokens only; new colours: 0
   Type           from the scale: 16 body / 20 subhead / 28 total / 48 venue name
+  Icons          lucide, 2 px stroke, 16 px inline / 20 px in the header
   Layout         receipt-like left column, actions bottom-aligned to the column
                  edge, no second card
   Gain           D6.3 (6 containers → 1), D1.1 (total price becomes the anchor),
@@ -41,6 +42,7 @@ Rules that make the exercise worth doing:
 - **Differ structurally, not chromatically.** If two cards share a layout and only the accent colour changes, you have one direction. The structural move is what users feel: what becomes a surface, what becomes type, what disappears, what moves.
 - **State the cost.** A direction with no cost is a preference, not a design decision. Writing the cost down is what stops the mid-build pivot: the trade is already acknowledged.
 - **Name the aspects it buys.** Use rubric IDs. "Feels cleaner" cannot be reviewed later; "D6.3 and D1.1" can.
+- **Name the icon set on the card.** Falling back to emoji is a decision a card can make, but it has to be written as one ("emoji only, warm tone, older audience") — not left as the default the build happens to take. The set, its stroke weight and its two optical sizes cost one line here and save an audit later.
 - **No new tokens unless the third direction needs one to be judged fairly.** Default to zero new colours, zero new typefaces, zero new shadows. The evidence says new palettes rarely fix anything: D3.1 passes 77% of the time even for models.
 
 ### When there is no time for three directions
@@ -103,6 +105,8 @@ A round ends with a table, not an adjective.
 | Surfaces on screen | `querySelectorAll` count | 6 | 1 |
 | Smallest text | smallest rendered size + what it is | 11 px (helper) | 15 px |
 | Primary actions | blurred screenshot count | 2 | 1 |
+| Icon sets / stroke widths | packages in the manifest, `stroke-width` values in source | 2 sets / 3 widths | 1 / 1 |
+| Emoji in chrome | source sweep (slop-checklist §D9) | 14 hits | 0 |
 | Clipping at 360 px | screenshot | 2 cut rows | 0 |
 | Text at 200% | screenshot | 3 clipped lines | 0 |
 | Not checked | list what you could not run | — | real-device font metrics |

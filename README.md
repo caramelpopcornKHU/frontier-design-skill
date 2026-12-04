@@ -32,7 +32,7 @@ A useful counterweight from the same data: on expert blind preference Gestalt si
 |---|---|
 | `SKILL.md` | The skill itself. Core loop, decision rules, prompt templates, verification protocol. This is the file an agent reads. |
 | `references/rubric-35.md` | All 35 rubrics: area, dimension, name, the ten principles Contra publishes verbatim, and pass rates recomputed from the published grade counts. |
-| `references/slop-checklist.md` | The AI-tell checklist with the benchmark's published statistics, plus grep-able and measurable self-review steps. |
+| `references/slop-checklist.md` | The AI-tell checklist with the benchmark's published statistics, the emoji-as-icon audit, plus grep-able and measurable self-review steps. |
 | `references/exploration-first.md` | The three-direction workflow in detail: direction card, comparison matrix, decoy critique, evidence table. |
 
 ## Use it with Claude Code
@@ -73,7 +73,7 @@ Report pass / minor / major for each checklist section, quote the evidence
 - **One primary action per screen.** If two controls read as primary, neither does.
 - **A type scale you can count on one hand.** Six sizes on the web, seven in an app. Two sizes one pixel apart do not create hierarchy; they erase it.
 - **No decoration without a job.** No arrows on every card, no "01 02 03" section numbers, no pill around a single word because it looked empty.
-- **No emoji standing in for icons or status.** Emoji render differently per OS, carry uneven weight, and read as filler to screen readers.
+- **One icon set, and no emoji in the chrome.** Icons come from a single [Iconify](https://iconify.design) set — Lucide, Phosphor, Tabler or Material Symbols — at one stroke weight and two optical sizes, chosen during exploration. Emoji render differently per OS, carry uneven weight next to a line icon, and read as filler to screen readers; they belong in user content, or in chrome as a deliberate, limited exception.
 - **Numbers come with a method.** "Looks cleaner now" is not a result. A count of font sizes, corner radii, containers, and a before/after screenshot is.
 
 ## What it will not do
@@ -90,6 +90,7 @@ Facts and figures here were read from these pages on **2026-12-04**. The benchma
 - Leaderboard / Elo: <https://contralabs.com/frontierdesign/leaderboard>
 - Slop pattern statistics and the human-golden process: <https://contralabs.com/frontierdesign/blog>
 - Gestalt: <https://gestalt.stream/> ("Great design comes from exploration…"); its design-first / directs-coding-models split is described in press coverage of its 2026-12-02 reveal, <https://rohtext.de/ki/gestalt-enttarnt-ben-south-enthullt-design-ki>
+- Icon sets, counts and per-platform usage: <https://iconify.design> and <https://iconify.design/docs/icons/> (stated there as over 300,000 icons from more than 200 open-source sets), read 2026-12-04.
 
 Attribution: the 35 rubrics, their names, the ten published principles, the grade counts and the slop statistics belong to Contra Labs. Gestalt is by The Creativity Company. This repository is an independent summary for agent use; it is not affiliated with or endorsed by either, and the detailed scoring criteria for each rubric (beyond the ten published principles) are not public.
 
@@ -101,3 +102,4 @@ AI 코딩 에이전트가 화면을 만들 때 "AI 티 나는" 결과를 줄이�
 - **핵심 수치**: 가장 많이 떨어지는 항목은 요소의 절제 3%, 읽을 수 있는 글자 크기 10%, 메시지 명확성 11%, 마감 16%, 화면·카피 일치 16%, 카피 품질 22%입니다. 반대로 팔레트(77%)와 서체 선택(82%)은 이미 잘합니다. 색을 바꾸는 일보다 상자와 장식을 덜어내는 일이 효과적입니다.
 - **쓰는 법**: `SKILL.md`를 클로드 코드의 `.claude/skills/frontier-design/SKILL.md`로 두면 디자인 작업에서 자동으로 읽힙니다. 다른 에이전트는 `SKILL.md`와 `references/`를 직접 읽게 하면 됩니다.
 - **작업 순서**: 코드 전에 방향 3개 → 실패율 상위 6개 항목으로 비교 → 하나 선택 → 구현 → 가짜 비평 1개를 섞은 자체 비평 → 수치와 스크린샷으로 검증.
+- **아이콘**: UI 아이콘은 이모지로 대신하지 않고, 탐색 단계에서 Iconify(`lucide`·`ph`·`tabler`·`material-symbols` 등)에서 한 세트를 골라 굵기·크기를 통일합니다. 이모지는 사용자 콘텐츠나 의도한 예외에만 쓰고, 기본값으로 쓰지 않습니다. 같은 이유로 아이콘 세트를 두 개 섞는 것도 서체를 두 개 쓰는 것과 같은 결함으로 봅니다.
