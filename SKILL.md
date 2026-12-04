@@ -31,7 +31,7 @@ Run these in order. Do not skip from 1 to 4; that is the failure mode this skill
 
 ### 1. Inventory
 
-Before proposing anything, measure what exists. Count font sizes, corner radii, distinct card/container patterns, number of elements that read as primary actions. Most "AI-looking" products are not badly coloured — they are unaudited: 14 type sizes, 14 radii, 19 boxes on one page.
+Before proposing anything, measure what exists. Count font sizes, corner radii, distinct card/container patterns, number of elements that read as primary actions. Most "AI-looking" products are not badly coloured — they are unaudited: a dozen type sizes, a dozen radii, twenty boxes on one page.
 
 If there is no design system, say so and propose the smallest one (a type scale, a radius scale, a spacing scale) as part of the work — not as a parallel project.
 

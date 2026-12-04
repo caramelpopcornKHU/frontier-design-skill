@@ -72,7 +72,7 @@ Report pass / minor / major for each checklist section, quote the evidence
 
 - **One primary action per screen.** If two controls read as primary, neither does.
 - **A type scale you can count on one hand.** Six sizes on the web, seven in an app. Two sizes one pixel apart do not create hierarchy; they erase it.
-- **No decoration without a job.** No arrows on every card, no photographed-in-2024 "01 02 03" section numbers, no pill around a single word because it looked empty.
+- **No decoration without a job.** No arrows on every card, no "01 02 03" section numbers, no pill around a single word because it looked empty.
 - **No emoji standing in for icons or status.** Emoji render differently per OS, carry uneven weight, and read as filler to screen readers.
 - **Numbers come with a method.** "Looks cleaner now" is not a result. A count of font sizes, corner radii, containers, and a before/after screenshot is.
 
