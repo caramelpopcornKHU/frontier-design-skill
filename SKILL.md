@@ -145,7 +145,7 @@ Not checked: real-device rendering (no emulator available)
 **Start a design task**
 
 ```
-Before writing any code for <screen>: read references/rubric-35.md and
+Before writing any code for {screen}: read references/rubric-35.md and
 references/slop-checklist.md, inventory the current type sizes, radii and
 container patterns, then give me three directions in the direction-card format
 from references/exploration-first.md. Score them 3×6 against D6.3, D11.2, D9.2,
@@ -155,7 +155,7 @@ D9.4, D6.6, D9.1 and recommend one. Do not touch files until I pick.
 **Build the chosen direction**
 
 ```
-Build direction <X> only. Hold these budgets: <type scale>, <radii>, one primary
+Build direction {X} only. Hold these budgets: {type scale}, {radii}, one primary
 action, body ≥16px, no emoji in chrome, no arrow on repeated rows. If you find a
 better idea mid-build, note it and keep going — do not switch directions.
 ```
@@ -163,7 +163,7 @@ better idea mid-build, note it and keep going — do not switch directions.
 **Review an existing screen**
 
 ```
-Audit <screen> against references/slop-checklist.md and the six highest-failure
+Audit {screen} against references/slop-checklist.md and the six highest-failure
 aspects. For each finding: aspect ID, severity pass/minor/major, evidence
 (file:line or selector), and the smallest fix. Do not edit anything. Rank by
 severity and stop when the list is longer than 10 — the rest is noise.

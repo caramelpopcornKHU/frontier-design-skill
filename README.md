@@ -44,7 +44,7 @@ mkdir -p .claude/skills
 git clone --depth 1 https://github.com/caramelpopcornKHU/frontier-design-skill.git .claude/skills/frontier-design
 ```
 
-Claude Code discovers skills as `.claude/skills/<name>/SKILL.md`, so this lands as `frontier-design`. For every project, clone into `~/.claude/skills/frontier-design` instead.
+Claude Code discovers skills as `.claude/skills/frontier-design/SKILL.md`, so this lands as `frontier-design`. For every project, clone into `~/.claude/skills/frontier-design` instead.
 
 Then just talk about design work; the skill's description makes it load on UI tasks. Or invoke it explicitly:
 
