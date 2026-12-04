@@ -133,7 +133,7 @@ Not checked: real-device rendering (no emulator available)
 6. **No arrow on every card.** Arrows on repeated rows are the most recognisable generated-UI tell and they add no information: the row was clickable anyway. Put the instruction once above the list.
 7. **No numbered section labels (01 / 02 / 03) on marketing pages.** No human page in the benchmark's training set does this. Use verbs and ordering instead.
 8. **One icon set, chosen with the palette and the type scale.** Pick one family — Lucide, Phosphor, Tabler, Material Symbols — and take every glyph in the product from it, at that set's own stroke weight and corner rounding. A second icon family is the same defect as a second typeface.
-9. **No system emoji as icon, status, or button label.** 🚀 💡 📌 are not a default value. They render per OS, carry two to three times the optical weight of a line icon at the same nominal size, and screen readers announce the picture instead of the action. Emoji belong in user content, and in chrome only as a deliberate, limited exception.
+9. **No system emoji as icon, status, or button label.** 🚀 💡 📌 are not a default value. They render per OS, carry far more optical weight than a line icon at the same nominal size, sit in colours the palette never approved, and are announced to screen readers as a picture rather than an action. Emoji belong in user content, and in chrome only as a deliberate, limited exception.
 10. **No placeholder shipped.** "Lorem", "TBD", "coming soon" boxes, dashed "to be confirmed" cards — finish or remove.
 11. **Do not strip information to reduce clutter.** Removing the box is the goal; removing the fact is not. Trust signals, prices, limits and warnings stay, in plainer clothing.
 
